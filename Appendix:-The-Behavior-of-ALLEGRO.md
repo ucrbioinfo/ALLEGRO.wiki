@@ -1,11 +1,11 @@
-# Act 1: The Behavior of Tracks A and E
+# Coda 1: The Behavior of Tracks A and E
 **Question**: If the same guide cuts in two or more places on the same gene, does that count twice or more to satisfy the multiplicity?  
 **Answer**: In track A, the same guide does not double+ count toward the multiplicity. This is because each guide is assigned a **species** that it covers, rather than the genes it covers. For example, if you configure ALLEGRO with A10 to target each species 10 times, and it happens that a single guide exists that targets species A 10 times, you still need nine more guides for this species. In track E, a guide can double+ count for different genes, but not for the same gene.
 
 **Question**: If the same guide cuts in two different genes in the same species, does that count as a cut in each gene for E1?  
 **Answer**: The Track E infographic has scissors with the same color for different genes. In track E, a guide can double-count for different genes, but not for the same gene. This is because each guide is assigned a **gene** that it covers, regardless of the number of times it cuts in that gene. For example, if a guide cuts gene A twice and gene B twice, and ALLEGRO is configured to use E2, this guide fulfills one cut in gene A and one cut in gene B. We still need at least one more guide for one cut in gene A and one cut in gene B. In short: Each guide may contribute to only one cut in a gene regardless of the number of times it actually shows up in that gene.
 
-# Act 2: Beta and ILP Relaxation
+# Coda 2: Beta and ILP Relaxation
 Here we assume `enable_solver_diagnostics` is enabled. There is a gap (integrality gap) between the smallest Beta that can solve the LP and the smallest Beta that can solve the ILP. Since LP and ILP are two different problems that assign different values to the variables, floats and integers vs. integers only, respectively, the smallest auto-found Beta for the LP may not be the smallest Beta for the ILP. Thus, ALLEGRO may have to go through 2 rounds of diagnostics to find the smallest Beta. Once to find the LP Beta, another time for the ILP. For example, the LP solver may find that the smallest Beta for a specific problem is 2000. However, in the ILP stage, we need to find the smallest Beta again because the ILP solver may not be able to solve the problem with 2000 guides.
 
 Finding the smallest Beta in the ILP has a challenge. The ILP may NEVER finish. Therefore, it requires a set time limit, as defined in the config. If a given Beta is too small, two things may happen:
