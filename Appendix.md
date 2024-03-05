@@ -1,3 +1,5 @@
+This page discusses some of the hidden behaviors of ALLEGRO.
+
 # Coda 1: The Behavior of Tracks A and E
 **Question**: If the same guide cuts in two or more places on the same gene, does that count twice or more to satisfy the multiplicity?  
 **Answer**: In track A, the same guide does not double+ count toward the multiplicity. This is because each guide is assigned a **species** that it covers, rather than the genes it covers. For example, if you configure ALLEGRO with A10 to target each species 10 times, and it happens that a single guide exists that targets species A 10 times, you still need nine more guides for this species. In track E, a guide can double+ count for different genes, but not for the same gene.
@@ -21,4 +23,5 @@ ALLEGRO behaves this way: If the ILP solver results in an unsolved state given a
 # Coda 3: ALLEGRO, Bowtie, and Re-Indexing Fasta Files
 When `output_offtargets` is enabled, ALLEGRO calls on Bowtie to create indices for the background fasta file(s). Additionally, ALLEGRO records the last modified time of the background fasta files. The records of this time can be found under `data/cache/bowtie/index/{species_name}_genes_idx_last_modified_date.txt`. ALLEGRO calls on Bowtie to use the cached indices as long as the original fasta file has not been altered. If you edit an input fasta file (for example for testing purposes), ALLEGRO deletes the old index files (*.ebwt) and calls on Bowtie to regenerate them.
 
-
+# Coda 4: Your Experiment Name May Be Altered
+ALLEGRO automatically sanitizes your `experiment_name` if it contains disallowed characters (e.g., /, \0, *, ?, ", <, >, |), begins with a single period, is only a single or two periods, and replaces whitespaces with underlines.
