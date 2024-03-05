@@ -1,6 +1,6 @@
 This page discusses some of the hidden behaviors of ALLEGRO.
 
-# Coda 1: The Behaviors of Track A and E
+# Coda 1: The Behavior of Track A and E
 **Question**: If the same guide cuts in two or more places on the same gene, does that count twice or more to satisfy the multiplicity?  
 **Answer**: In track A, the same guide does not double+ count toward the multiplicity. This is because each guide is assigned a **species** that it covers, rather than the genes it covers. For example, if you configure ALLEGRO with A10 to target each species 10 times, and it happens that a single guide exists that targets species A 10 times, you still need nine more guides for this species. In track E, a guide can double+ count for different genes, but not for the same gene.
 
