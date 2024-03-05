@@ -6,10 +6,9 @@ git clone https://github.com/ucrbioinfo/allegro.git
 cd allegro
 
 # Installing Dependencies
-conda create -n allegro python=3.10 numpy=1.26.0 pandas=2.1.1 pyyaml=6.0.1 biopython=1.78 bioconda::bowtie=1.0.0
+conda create -n allegro python=3.10 numpy=1.26.0 pandas=2.1.1 pyyaml=6.0.1 conda-forge::biopython=1.78 bioconda::bowtie=1.0.0
 conda activate allegro
-pip install scikit-learn==1.3.2
-pip install Cython==3.0.5
+pip install scikit-learn==1.3.2 Cython==3.0.5
 
 # Checking ALLEGRO
 $ python src/main.py --soundcheck
