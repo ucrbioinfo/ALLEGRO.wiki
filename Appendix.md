@@ -12,10 +12,10 @@ Here we assume `enable_solver_diagnostics` is enabled. There is a gap (integrali
 
 Finding the smallest Beta in the ILP has a challenge. The ILP may NEVER finish. Therefore, it requires a set time limit, as defined in the config. If a given Beta is too small, two things may happen:
 
-1. The ILP solver pronounces the problem infeasible.
+1. The ILP solver pronounces the problem infeasible
 - This happens when Beta is too small compared to the number of guides, for example 1. This is easy to address: Simply remove the given Beta, resolve the problem using minimization, and set the new Beta to the new objective value which is the sum of all 1s for each variable. Doing this, we do not need to resolve with the new Beta. Simply take the solution library and report their scores. Done.
 
-2. The ILP solver does not finish in the specified time.
+2. The ILP solver does not finish in the specified time
 - This happens when Beta is smaller and too close to its first feasible value that would actually solve the problem. Here, we do not know whether the solver simply needs more time, or solving this problem with the given Beta is impossible. How much more time should we give the solver? An hour? A day? a week? What if we give it a year, and it still does not finish? The solver can get stuck this way. Simply, we do not know whether we need more time and how much, or that the problem is impossible to solve with the given Beta. A binary search, using whatever time limit given, cannot guarantee a smallest Beta in this case either. It may settle for too large of a Beta given too little time.
 
 ALLEGRO behaves this way: If the ILP solver results in an unsolved state given a certain time limit, restart the search using 1.5x the time limit, and increase the given Beta by a small factor (0.01 incremented by 0.01 after each failed try). This guarantees that the solver will finish at some point. It can take a long time, but it will finish, granted the starting time isn't too short. Internally, we start diagnosing with a 2 minute limit if the given time in the config is shorter than that.
