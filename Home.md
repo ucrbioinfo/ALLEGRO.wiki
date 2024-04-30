@@ -15,7 +15,7 @@ $ python src/main.py --soundcheck
 ```
 
 # Conducting a Simple Experiment
-ALLEGRO comes with 50 out of the 2059 species used in its paper as example input. You may find the manifest file under [data/input/fifty_example_input_species.csv](https://github.com/ucrbioinfo/allegro/blob/master/data/input/fifty_example_input_species.csv) and the fasta files under [data/input/example_input](https://github.com/ucrbioinfo/allegro/tree/master/data/input/example_input). Note that these fasta files contain the orthologous genes for _LYS2_, _MET17_, _TRP1_, _URA3_, _FCY1_, _GAP1_, and _CAN1_ in _S. cerevisiae_ S288C as determined by [DIAMOND](https://github.com/bbuchfink/diamond/). Additionally, these fasta files have been modified to delimit intron/exon boundaries using the respective GFF files.
+ALLEGRO comes with 50 out of the 2055 species used in its paper as example input. You may find the manifest file under [data/input/fifty_example_input_species.csv](https://github.com/ucrbioinfo/allegro/blob/master/data/input/fifty_example_input_species.csv) and the fasta files under [data/input/example_input](https://github.com/ucrbioinfo/allegro/tree/master/data/input/example_input). Note that these fasta files contain the orthologous genes for _LYS2, _TRP1_, _URA3_, _FCY1_, _GAP1_, and _CAN1_ in _S. cerevisiae_ S288C as determined by [DIAMOND](https://github.com/bbuchfink/diamond/). Additionally, these fasta files have been modified to delimit intron/exon boundaries using the respective GFF files.
 
 To conduct an experiment using the default settings in your [config.yaml](https://github.com/ucrbioinfo/allegro/blob/master/config.yaml) file, simply execute the following:
 
