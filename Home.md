@@ -1,4 +1,4 @@
-# Synopsis
+# Prelude
 
 ```bash
 # Downloading ALLEGRO
