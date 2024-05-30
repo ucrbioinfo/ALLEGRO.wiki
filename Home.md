@@ -28,13 +28,13 @@ ALLEGRO will output the smallest gRNA library to target every record/gene in the
 # Interpreting the Output
 Using the default configuration file, you will find 5 files under the output directory of your experiment. 4 of these files begin with the name of your experiment, and 1 is the solver's log. Let's go over each of these:
 
-1. ALLEGRO_EXAMPLE_RUN_config_used.txt
+1. `ALLEGRO_EXAMPLE_RUN_config_used.txt`
     - A copy of the config.yaml file used to conduct this experiment
-2. ALLEGRO_EXAMPLE_RUN_library.txt
+2. `ALLEGRO_EXAMPLE_RUN_library.txt`
     - Contains your Cas9 guide RNAs library without the PAM
-3. ALLEGRO_EXAMPLE_RUN.csv
+3. `ALLEGRO_EXAMPLE_RUN.csv`
     - Contains a detailed report about the guide RNAs in the library including their sequences with PAM, target files, target reference names, strands, positions, efficiency scores, and the target file paths
-4. ALLEGRO_EXAMPLE_RUN.txt
+4. `ALLEGRO_EXAMPLE_RUN.txt`
     - Reports how many targets each guide in the library cuts
-5. solver_log.txt
+5. `solver_log.txt`
     - Reports the total number of Cas9 guides discovered, the total number of genes/references (if track E) or the total number of input files/species (if track A), cut multiplicity, beta, and the LP and ILP non-zero values for each guide
