@@ -28,7 +28,7 @@ ALLEGRO will output the smallest gRNA library to target every record/gene in the
 Additionally, we provide all 2055 species and their CDS orthologous to _LYS2_, _TRP1_, _URA3_, _FCY1_, _GAP1_, and _CAN1_ (no _MET17_) under [data/input/cds/compressed_ortho_from_gff.zip](https://github.com/ucrbioinfo/allegro/blob/master/data/input/cds/compressed_ortho_from_gff.zip) and their manifest file at [fourdbs_input_species.csv](https://github.com/ucrbioinfo/allegro/blob/master/data/input/fourdbs_input_species.csv). To replicate the results in the paper, unzip the CDS files and configure ALLEGRO to use that directory and manifest accordingly.
 
 # Interpreting the Output
-Using the default configuration file, you will find 5 files under the output directory of your experiment. 4 of these files begin with the name of your experiment, and 1 is the solver's log. Let's go over each of these:
+Using the default configuration file, you will find five files under the output directory of your experiment. Four of these files begin with the name of your experiment, and one is the solver's log. Let's go over each of these:
 
 1. `ALLEGRO_EXAMPLE_RUN_config_used.txt`
     - A copy of the config.yaml file used to conduct this experiment
