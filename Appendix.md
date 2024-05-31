@@ -37,7 +37,7 @@ When you enable preclustering (`preclustering: True`) so that guides with mismat
 
 Let's conduct an experiment with the provided species orthologs provided here [compressed_ortho_from_gff.zip](https://github.com/ucrbioinfo/allegro/blob/master/data/input/cds/compressed_ortho_from_gff.zip) (unzip them and leave them there)
 
-and this config file like so
+and this [config](https://github.com/ucrbioinfo/allegro/blob/master/experiments/mm_example_config.yaml) file like so
 
 ```
 $ python src/main.py --config experiments/mm_example_config.yaml
