@@ -65,7 +65,7 @@ df['pamless'] = df['sequence'].str[0:20]
 df['pamless'].value_counts()
 ```
 
-The numbers match now. Next, since you asked for Track A6, you would expect the target at least 6 hits per species. Let's check if that is correct:
+The numbers match now. Next, since you asked for Track A6, you would expect to target at least 6 hits per species. Let's check if that is correct:
 
 ```
 df = pd.read_csv('a6_1mm_ot.csv')
@@ -74,7 +74,7 @@ df = pd.read_csv('a6_1mm_ot.csv')
 df['target'].value_counts()
 ```
 
-That seems to be incorrect not the case. You may even see fewer species than you had input. Here is when ALLEGRO's output looks plain wrong. We expected at least 6 hits per species. However, notice that because we allowed 1 mismatch across all guides, there may be guides that cover a species with a mismatch but no exact hits. To test this hypothesis, let's open the generated off-targets file:
+That seems to be incorrect. You may even see fewer species than you had input. Here is when ALLEGRO's output looks plain wrong. We expected at least 6 hits per species. However, notice that because we allowed 1 mismatch across all guides, there may be guides that cover a species with a mismatch but no exact hits. To test this hypothesis, let's open the generated off-targets file:
 
 ```
 ot = pd.read_csv('targets.csv')
