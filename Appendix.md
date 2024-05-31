@@ -32,7 +32,7 @@ Don't panic! These are not errors. Although it does spam your terminal...
 # Coda 4: Your Experiment Name May Be Altered
 ALLEGRO automatically sanitizes your `experiment_name` if it contains disallowed characters (e.g., /, \0, *, ?, ", <, >, |), begins with a single period, is only a single or two periods, and replaces whitespaces with underlines. If a directory for an experiment already exists and you begin another experiment with the same name, ALLEGERO appends an underline and the next available number to your experiment name.
 
-# Coda 5: I Don't Trust Mismatches
+# Coda 5: Experiment with Mismatches Looks Incorrect
 When you enable preclustering (`preclustering: True`) so that guides with mismatches (controlled by `mismatches_allowed_after_seed_region: 1`, up to 3) toward the 5' distal to the PAM (controlled by `seed_region_is_n_upstream_of_pam: 12`) are clustered together, you will get an output that looks plain wrong at first. Here's an example:
 
 Let's conduct an experiment with the provided species orthologs provided here [compressed_ortho_from_gff.zip](https://github.com/ucrbioinfo/allegro/blob/master/data/input/cds/compressed_ortho_from_gff.zip) (unzip them and leave them there)
