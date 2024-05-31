@@ -31,3 +31,60 @@ Don't panic! These are not errors. Although it does spam your terminal...
 
 # Coda 4: Your Experiment Name May Be Altered
 ALLEGRO automatically sanitizes your `experiment_name` if it contains disallowed characters (e.g., /, \0, *, ?, ", <, >, |), begins with a single period, is only a single or two periods, and replaces whitespaces with underlines. If a directory for an experiment already exists and you begin another experiment with the same name, ALLEGERO appends an underline and the next available number to your experiment name.
+
+# Coda 5: I Don't Trust Mismatches
+When you enable preclustering (`preclustering: True`) so that guides with mismatches (controlled by `mismatches_allowed_after_seed_region: 1`, up to 3) toward the 5' distal to the PAM (controlled by `seed_region_is_n_upstream_of_pam: 12`) are clustered together, you will get an output that looks plain wrong at first. Here's an example:
+
+Let's conduct an experiment with the provided species orthologs provided here [compressed_ortho_from_gff.zip](https://github.com/ucrbioinfo/allegro/blob/master/data/input/cds/compressed_ortho_from_gff.zip) (unzip them and leave them there)
+
+and this config file like so
+
+```
+$ python src/main.py --config experiments/mm_example_config.yaml
+```
+
+When done, you may observe your output library under `data/output/a6_1mm_ot_library.txt` and note the number of guides. Next, create a Jupyter notebook `test.ipynb` under `data/output/a6_1mm_ot/` to inspect ALLEGRO's output like so:
+
+```
+import pandas as pd
+
+df = pd.read_csv('a6_1mm_ot.csv')
+# df # uncomment to inspect the output
+
+df['sequence'].value_counts()
+```
+
+You may observe that the number of sequences shown here is not the same as the number of guides in the output. This looks wrong. However, note that the guides in `data/output/a6_1mm_ot_library.txt` are PAM-less. So, do the following:
+
+```
+import pandas as pd
+
+df = pd.read_csv('a6_1mm_ot.csv')
+# df # uncomment to inspect the output
+
+df['pamless'] = df['sequence'].str[0:20]
+
+df['pamless'].value_counts()
+```
+
+The numbers match now. Next, since you asked for Track A6, you would expect the target at least 6 hits per species. Let's check if that is correct:
+
+```
+import pandas as pd
+
+df = pd.read_csv('a6_1mm_ot.csv')
+# df # uncomment to inspect the output
+
+df['target'].value_counts()
+```
+
+That seems to be incorrect not the case. You may even see fewer species than you had input. Here is when ALLEGRO's output looks plain wrong. We expected at least 6 hits per species. However, notice that because we allowed 1 mismatch across all guides, there may be guides that cover a species with a mismatch but no exact hits. To test this hypothesis, let's open the generated off-targets file:
+
+```
+ot = pd.read_csv('targets.csv')
+# ot # uncomment to inspect the output
+
+ot['target_species'].value_counts()
+```
+
+You will observe that the species with the fewest hits has at least 6 targets, and the number of species matches the number of species that you input. This behavior is caused by allowing mismatches and causing off-targets to occur in your targets. This behavior is intended.
