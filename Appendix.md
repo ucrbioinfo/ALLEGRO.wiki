@@ -21,7 +21,13 @@ Finding the smallest Beta in the ILP has a challenge. The ILP may NEVER finish. 
 ALLEGRO behaves this way: If the ILP solver results in an unsolved state given a certain time limit, restart the search using 1.5x the time limit, and increase the given Beta by a small factor (0.01 incremented by 0.01 after each failed try). This guarantees that the solver will finish at some point. It can take a long time, but it will finish, granted the starting time isn't too short. Internally, we start diagnosing with a 2 minute limit if the given time in the config is shorter than that.
 
 # Coda 3: ALLEGRO, Bowtie, and Re-Indexing Fasta Files
-When `output_offtargets` is enabled, ALLEGRO calls on Bowtie to create indices for the background fasta file(s). Additionally, ALLEGRO records the last modified time of the background fasta files. The records of this time can be found under `data/cache/bowtie/index/{species_name}_genes_idx_last_modified_date.txt`. ALLEGRO calls on Bowtie to use the cached indices as long as the original fasta file has not been altered. If you edit an input fasta file (for example for testing purposes), ALLEGRO deletes the old index files (*.ebwt) and calls on Bowtie to regenerate them during the next run.
+When `output_offtargets` is enabled, ALLEGRO calls on Bowtie to create indices for the background fasta file(s). Additionally, ALLEGRO records the last modified time of the background fasta files. The records of this time can be found under `data/cache/bowtie/index/{species_name}_genes_idx_last_modified_date.txt`. ALLEGRO calls on Bowtie to use the cached indices as long as the original fasta file has not been altered. If you edit an input fasta file (for example for testing purposes, or moving files around), ALLEGRO deletes the old index files (*.ebwt) and calls on Bowtie to regenerate them during the next run.
+
+For example, at one point, I moved a number of input files around from folder to folder. When I restarted ALLEGRO, this is the terminal output I had when off-target assessment was turned on:
+
+<img width="500" alt="image" src="https://github.com/ucrbioinfo/allegro/assets/46543443/e094677d-77df-4cc3-aea2-b30f62c53dca">
+
+Don't panic! These are not errors. Although it does spam your terminal...
 
 # Coda 4: Your Experiment Name May Be Altered
 ALLEGRO automatically sanitizes your `experiment_name` if it contains disallowed characters (e.g., /, \0, *, ?, ", <, >, |), begins with a single period, is only a single or two periods, and replaces whitespaces with underlines. If a directory for an experiment already exists and you begin another experiment with the same name, ALLEGERO appends an underline and the next available number to your experiment name.
