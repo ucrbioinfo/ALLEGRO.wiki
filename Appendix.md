@@ -57,8 +57,6 @@ df['sequence'].value_counts()
 You may observe that the number of sequences shown here is not the same as the number of guides in the output. This looks wrong. However, note that the guides in `data/output/a6_1mm_ot_library.txt` are PAM-less. So, do the following:
 
 ```
-import pandas as pd
-
 df = pd.read_csv('a6_1mm_ot.csv')
 # df # uncomment to inspect the output
 
@@ -70,8 +68,6 @@ df['pamless'].value_counts()
 The numbers match now. Next, since you asked for Track A6, you would expect the target at least 6 hits per species. Let's check if that is correct:
 
 ```
-import pandas as pd
-
 df = pd.read_csv('a6_1mm_ot.csv')
 # df # uncomment to inspect the output
 
