@@ -43,7 +43,7 @@ and this [config](https://github.com/ucrbioinfo/allegro/blob/master/experiments/
 $ python src/main.py --config experiments/mm_example_config.yaml
 ```
 
-When done, you may observe your output library under `data/output/a6_1mm_ot_library.txt` and note the number of guides. Next, create a Jupyter notebook `test.ipynb` under `data/output/a6_1mm_ot/` to inspect ALLEGRO's output like so:
+When done, you may inspect your output library under `data/output/a6_1mm_ot_library.txt` and note the number of guides. Next, create a Jupyter notebook `test.ipynb` under `data/output/a6_1mm_ot/` to inspect ALLEGRO's output like so:
 
 ```
 import pandas as pd
