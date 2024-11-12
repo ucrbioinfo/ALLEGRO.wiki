@@ -2,7 +2,9 @@
 
 ```bash
 # Downloading ALLEGRO
-git clone https://github.com/ucrbioinfo/allegro.git  # This may take a while. We provide all data used in the paper.
+# This may take a while. We provide all data used in the paper.
+# You do not need to use FUGUE to download our data.
+git clone https://github.com/ucrbioinfo/allegro.git
 cd allegro
 
 # Installing Dependencies
