@@ -16,6 +16,8 @@ pip install scikit-learn==1.3.2 Cython==3.0.5 setproctitle==1.3.3
 $ python src/main.py --soundcheck
 ```
 
+If there is an install conflict/version issue, keep bowtie=1.0.0 and remove the version requirement for the other packages.
+
 # Conducting a Simple Experiment
 ALLEGRO comes with 50 out of the 2263 species used in its paper as example input. You may find the manifest file under [data/input/fifty_example_input_species.csv](https://github.com/ucrbioinfo/allegro/blob/master/data/input/fifty_example_input_species.csv) and the fasta files under [data/input/example_input](https://github.com/ucrbioinfo/allegro/tree/master/data/input/example_input). Note that these fasta files contain the orthologous genes for _LYS2_, _MET17_, _TRP1_, _URA3_, _FCY1_, _GAP1_, and _CAN1_ in _S. cerevisiae_ S288C as determined by [DIAMOND](https://github.com/bbuchfink/diamond/). Additionally, these fasta files have been modified to delimit intron/exon boundaries using the respective GFF files.
 
