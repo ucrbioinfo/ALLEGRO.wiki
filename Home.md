@@ -2,7 +2,7 @@
 
 ```bash
 # Downloading ALLEGRO
-git clone https://github.com/ucrbioinfo/allegro.git
+git clone https://github.com/ucrbioinfo/allegro.git  # This may take a while. We provide all data used in the paper.
 cd allegro
 
 # Installing Dependencies
