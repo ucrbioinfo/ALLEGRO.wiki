@@ -93,3 +93,61 @@ The uCRISPR scorer requires input strings of length 30. If your guide target of 
 4 bases context -      guide 20-mer    - PAM - 3 bases context
 ```
 If your guide of interest is missing the 4 or the 3 bases context, it will be excluded when configured with uCRISPR scorer. See here [for reference](https://bitbucket.org/valenlab/chopchop/src/a5638846852368ceb524241261fcfcf774942edf/uCRISPR/example/OntargetSite.dat#lines-1) where the PAM is AGG.
+
+# Coda 7: Can I use ALLEGRO Just as a uCRISPR Scorer?
+You can use ALLEGRO as a uCRISPR wrapper to just score your 30-mer (4 base context + guide + PAM + 3 base context) guides. Do the following:
+
+1. Create a new .txt file under data/input (I am calling mine `8_guides.fna` -- the extension does not matter)
+2. Populate this file with your guides separated by ">" like so:
+```
+>yarr_CAN1
+AACCATTGGTACCGGTCTCTTCATTGGTAC
+>yarr_TRP1
+CAATCTCGACATTGTGCAGCTGCATGGCGA
+>yarr_LYS2
+AGCCGATGACCAGGTGAAGATTCGAGGTTT
+>yarr_GAP1
+ACGACATCTCCAGATGATTGCCATCGGAGG
+>km_CAN1
+GAAAGGCATGAACTTGGCCTTGAATGGGAG
+>km_FCY1
+CTTATCTCCATGTGATATGTGCACGGGTGC
+>kp_CAN1
+TGGATTTAGATACTGGAGAAACCCTGGGCC
+>kp_FCY1 
+CACTACACATATGGCAAGGGCTCAGGGTAG
+```
+3. Create a .csv file (call it `8_guides.csv`) and populate it like so:
+```
+species_name,file_name
+8_guides,8_guides.fna
+```
+4. Configure ALLEGRO using the following settings:
+```
+experiment_name: 'just_scoring_guides'
+input_species_path: 'data/input/8_guides.csv'
+input_directory: 'data/input/'
+input_species_path_column: 'file_name'
+track: 'track_e'
+multiplicity: 1
+filter_by_gc: False
+scorer: 'ucrispr'
+```
+Everything else is off by default.
+
+5. Run `python src/main.py`
+
+6. Check your scored guides:
+
+```
+sequence               , target  , reference_name, orthologous_to, strand, start_position, score, path
+ACACATATGGCAAGGGCTCAGGG, 8_guides, kp_FCY1       , N/A           , +     ,              4,  62.0, 8_guides.fna
+ATTGGTACCGGTCTCTTCATTGG, 8_guides, yarr_CAN1     , N/A           , +     ,              4,  28.0, 8_guides.fna
+CATCTCCAGATGATTGCCATCGG, 8_guides, yarr_GAP1     , N/A           , +     ,              4,  48.0, 8_guides.fna
+CTCGACATTGTGCAGCTGCATGG, 8_guides, yarr_TRP1     , N/A           , +     ,              4,  55.0, 8_guides.fna
+GATGACCAGGTGAAGATTCGAGG, 8_guides, yarr_LYS2     , N/A           , +     ,              4,  63.0, 8_guides.fna
+GGCATGAACTTGGCCTTGAATGG, 8_guides, km_CAN1       , N/A           , +     ,              4,   4.0, 8_guides.fna
+TCTCCATGTGATATGTGCACGGG, 8_guides, km_FCY1       , N/A           , +     ,              4,  92.0, 8_guides.fna
+TTTAGATACTGGAGAAACCCTGG, 8_guides, kp_CAN1       , N/A           , +     ,              4,  27.0, 8_guides.fna
+
+```
