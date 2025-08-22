@@ -151,3 +151,5 @@ TCTCCATGTGATATGTGCACGGG, 8_guides, km_FCY1       , N/A           , +     ,      
 TTTAGATACTGGAGAAACCCTGG, 8_guides, kp_CAN1       , N/A           , +     ,              4,  27.0, 8_guides.fna
 
 ```
+
+Congratulations. You are now an expert in ALLEGRO!
