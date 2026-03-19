@@ -2,7 +2,13 @@
 
 ALLEGRO was developed to work with Python 3.10.0+ and the following Linux distros: ALT Linux 10+, RHEL 9+, Debian 11+, Fedora 34+, Mageia 8+, Photon OS 3.0 with updates, and Ubuntu 21.04+ - ALLEGRO is available on [PyPI](https://pypi.org/project/allegro-bio/)
 
-Install ALLEGRO with pip install allegro-bio and check it runs with `allegro --soundcheck`
+Install ALLEGRO with 
+
+```
+pip install allegro-bio
+```
+
+and check it runs with `allegro --soundcheck`
 
 # Conducting a Simple Experiment
 
