@@ -22,7 +22,7 @@ To conduct an experiment using the default settings in the [config.yaml](https:/
 allegro
 ```
 
-ALLEGRO will output the smallest gRNA library to target every record/gene in the 50 input files and place your library under `data/output/ALLEGRO_EXAMPLE_RUN/ALLEGRO_EXAMPLE_RUN_library.txt`. You may modify the name of the folder and experiment in the config file.
+ALLEGRO will output the smallest guide library to target every record/gene in the 50 input files and place your library under `data/output/example_experiment/example_experiment_library.txt`. You may modify the name of the folder and experiment in the config file.
 
 ---
 
@@ -31,13 +31,13 @@ Additionally, we provide all 2263 species and their CDS orthologous to _LYS2_, _
 # Interpreting the Output
 Using the default configuration file, you will find five files under the output directory of your experiment. Four of these files begin with the name of your experiment, and one is the solver's log. Let's go over each of these:
 
-1. `ALLEGRO_EXAMPLE_RUN_config_used.txt`
+1. `example_experiment_config_used.txt`
     - A copy of the config.yaml file used to conduct this experiment
-2. `ALLEGRO_EXAMPLE_RUN_library.txt`
+2. `example_experiment_library.txt`
     - Contains your Cas9 guide RNAs library without the PAM
-3. `ALLEGRO_EXAMPLE_RUN.csv`
+3. `example_experiment.csv`
     - Contains a detailed report about the guide RNAs in the library including their sequences with PAM, target files, target reference names, strands, positions, efficiency scores, and the target file paths
-4. `ALLEGRO_EXAMPLE_RUN.txt`
+4. `example_experiment.txt`
     - Reports how many targets each guide in the library cuts
 5. `solver_log.txt`
     - Reports the total number of Cas9 guides discovered, the total number of genes/references (if track E) or the total number of input files/species (if track A), cut multiplicity, beta, and the LP and ILP non-zero values for each guide
