@@ -24,6 +24,8 @@ allegro
 
 ALLEGRO will output the smallest guide library to target every record/gene in the 50 input files and place your library under `data/output/example_experiment/example_experiment_library.txt`. You may modify the name of the folder and experiment in the config file.
 
+**Note**: All scripts used to produce the results and figures in the NAR paper are preserved in https://github.com/AmirUCR/allegro-experiments/tree/master
+
 ---
 
 Additionally, we provide all 2263 species and their CDS orthologous to _LYS2_, _TRP1_, _URA3_, _FCY1_, _GAP1_, and _CAN1_ (no _MET17_) under [data/input/cds/compressed_ortho_from_gff.zip](https://github.com/AmirUCR/allegro-data/blob/master/data/input/cds/compressed_ortho_from_gff.zip) and their manifest file at [fourdbs_input_species.csv](https://github.com/AmirUCR/allegro-data/blob/master/data/input/fourdbs_input_species.csv). To replicate the results in the paper, unzip the CDS files and configure ALLEGRO to use that directory and manifest accordingly. In `config.yaml`, set the `input_species_path_column` to `ortho_file_name`. If you would like to know how this data was acquired and processed, see the documentation at [FUGUE](https://github.com/ucrbioinfo/Fugue/blob/master).
