@@ -36,12 +36,12 @@ Using the default configuration file, you will find five files under the output 
 1. `example_experiment_config_used.txt`
     - A copy of the config.yaml file used to conduct this experiment
 2. `example_experiment_library.txt`
-    - Contains your Cas9 guide RNAs library without the PAM
+    - Contains your guide targets without the PAM
 3. `example_experiment.csv`
-    - Contains a detailed report about the guide RNAs in the library including their sequences with PAM, target files, target reference names, strands, positions, efficiency scores, and the target file paths
+    - Contains a detailed report about the guides in the library including their sequences with PAM, target files, target reference names, strands, positions, efficiency scores, and the target file paths
 4. `example_experiment.txt`
     - Reports how many targets each guide in the library cuts
 5. `solver_log.txt`
-    - Reports the total number of Cas9 guides discovered, the total number of genes/references (if track E) or the total number of input files/species (if track A), cut multiplicity, beta, and the LP and ILP non-zero values for each guide
+    - Reports the total number of Cas9 guides discovered, the total number of genes/references (if track _E_) or the total number of input files/species (if track _A_), cut multiplicity, beta, and the LP and ILP non-zero values for each guide
 
 Use the links in the footer below to navigate to the basic tutorial.
