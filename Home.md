@@ -24,7 +24,7 @@ allegro
 
 ALLEGRO will output the smallest guide library to target every record/gene in the 50 input files and place your library under `data/output/example_experiment/example_experiment_library.txt`. You may modify the name of the folder and experiment in the config file.
 
-**Note**: All scripts used to produce the results and figures in the NAR paper are preserved in https://github.com/AmirUCR/allegro-experiments/tree/master
+**Note**: All scripts used to produce the results and figures in the NAR paper are preserved in https://github.com/AmirUCR/allegro-experiments
 
 ---
 
