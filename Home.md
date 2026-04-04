@@ -4,7 +4,7 @@ ALLEGRO was developed to work with Python 3.10.0+ and the following Linux distro
 
 You may wish to create a virtual environment
 ```
-conda create -n allegro
+conda create -n allegro python pip
 conda activate allegro
 ```
 
