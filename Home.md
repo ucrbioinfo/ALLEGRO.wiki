@@ -10,7 +10,7 @@ conda activate allegro
 
 Install ALLEGRO with 
 ```
-pip install allegro-bio
+pip install --no-user allegro-bio
 ```
 
 and check it runs with `allegro --soundcheck`
