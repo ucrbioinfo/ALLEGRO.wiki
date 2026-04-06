@@ -135,7 +135,7 @@ scorer: 'ucrispr'
 ```
 Everything else is off by default.
 
-5. Run `python src/main.py`
+5. Run `allegro`
 
 6. Check your scored guides:
 
