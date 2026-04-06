@@ -155,6 +155,32 @@ TTTAGATACTGGAGAAACCCTGG, 8_guides, kp_CAN1       , N/A           , +     ,      
 # Coda 7: The Redundancy Threshold Name Discrepancy
 In the [ALLEGRO publication](https://academic.oup.com/nar/article/53/15/gkaf783/8237889), we mention a _redundancy threshold r_. This is the the same parameter as the `mp_threshold` in `config.yaml`. Initially, this parameter was called _mp threshold_, referring to the musical concept _Monophony_: "The simplest of musical textures, consisting of a melody, typically sung by a single singer or played by a single instrument player without accompanying harmony or chords." This parameter makes it so that when multiple guides have exactly the same targets, only one is kept, and others are discarded. We thought this term would confuse our readers, and gave it a more grounded name: _r_ for _redundancy_.
 
+# Coda 8: Can I have exactly _multiplicity_ cuts per gene?
+
+When not using beta, ALLEGRO attempts to minimize the size of the library. For example, if you set _multiplicity_ to 2 per gene for track _E_, ALLEGRO will try to give you exactly 2 guides per gene. However, you may end up with more guides for some genes. Since track _E_ defines "**at least** _multiplicity_ cuts per gene", why can't we enforce the multiplicity requirement? I explored this by applying the following patch:
+
+```
+// cpp/kirschtorte/ilp_approximators.cpp
+const double upper_bound = require_exactly_m_cuts ? multiplicity : infinity;
+// All species/genes must be covered by at least multiplicity guide(s) -- or enforced exact cuts
+operations_research::MPConstraint *const constraint = solver->MakeRowConstraint(multiplicity, upper_bound);
+```
+
+What happened was that for a specific set of species and genes (using the orthologous dataset from the 50 with delimiters):
+```
+species_name,file_name
+fusarium_oxysporum,fusarium_oxysporum_cds.fna
+trichophyton_rubrum,trichophyton_rubrum_cds.fna
+rhizoctonia_solani,rhizoctonia_solani_cds.fna
+zymoseptoria_tritici,zymoseptoria_tritici_cds.fna
+aspergillus_fumigatus,aspergillus_fumigatus_cds.fna
+aspergillus_niger,aspergillus_niger_cds.fna
+verticillium_dahliae,verticillium_dahliae_cds.fna
+histoplasma_capsulatum,histoplasma_capsulatum_cds.fna
+```
+
+the problem became infeasible. Specifically, for _rhizoctonia_solani_, gene _MET17_ was being targeted 3 times under enforced multiplicity = 2. It turns out that if we want all other species to be targeted exactly 2 times for each of their genes, there are not enough unique guides for _rhizoctonia_solani_ gene _MET17_ to be targeted only 2 times — forcing 3 cuts on this gene and rendering the problem infeasible. The current version of ALLEGRO does not include an option for enforced multiplicity, because by default the objective is _to avoid selecting redundant guides where possible while maintaining feasibility._ Enforcing exact multiplicity risks producing a hard error with no fallback.
+
 ---
 
 Congratulations, and thank you for reading so far and so much. You are now an expert in ALLEGRO!
