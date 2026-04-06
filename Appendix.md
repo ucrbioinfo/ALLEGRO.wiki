@@ -157,7 +157,7 @@ In the [ALLEGRO publication](https://academic.oup.com/nar/article/53/15/gkaf783/
 
 # Coda 8: Can I have exactly _multiplicity_ cuts per gene?
 
-When not using beta, ALLEGRO attempts to minimize the size of the library. For example, if you set _multiplicity_ to 2 per gene for track _E_, ALLEGRO will try to give you exactly 2 guides per gene. However, you may end up with more guides for some genes. Since track _E_ defines "**at least** _multiplicity_ cuts per gene", why can't we enforce the multiplicity requirement? I explored this by applying the following patch:
+In gene essentiality screens, it is often desirable to produce an exact number of cuts per gene.  When not using beta, ALLEGRO attempts to minimize the size of the library. For example, if you set _multiplicity_ to 2 per gene for track _E_, ALLEGRO will try to give you exactly 2 guides per gene. However, you may end up with more guides for some genes. Since track _E_ defines "**at least** _multiplicity_ cuts per gene", why can't we enforce the multiplicity requirement? I explored this by applying the following patch:
 
 ```
 // cpp/kirschtorte/ilp_approximators.cpp
