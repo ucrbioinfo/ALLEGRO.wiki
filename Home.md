@@ -15,6 +15,11 @@ pip install --no-user allegro-bio
 
 and check it runs with `allegro --soundcheck`
 
+Uninstall with
+```
+pip uninstall allegro-bio
+```
+
 # Conducting a Simple Experiment
 
 After installing ALLEGRO, you may wish to download example data for a simple experiment. Head over to https://github.com/AmirUCR/allegro-data and pull the repo `git clone https://github.com/AmirUCR/allegro-data`
