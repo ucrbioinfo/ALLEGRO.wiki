@@ -54,4 +54,6 @@ Using the default configuration file, you will find five files under the output 
 5. `solver_log.txt`
     - Reports the total number of guides discovered, the total number of genes/references (if track _E_) or the total number of input files/species (if track _A_), cut multiplicity, beta, and the LP and ILP non-zero values for each guide
 
+---
+
 Use the links in the footer below to navigate to the basic tutorial.
