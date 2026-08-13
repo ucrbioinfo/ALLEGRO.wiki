@@ -1,13 +1,13 @@
 This page discusses some of the hidden behaviors of ALLEGRO.
 
-# Coda 1: The Behavior of Track _A_ and _E_
+# Coda 1: The behavior of track _A_ and _E_
 **Question**: If the same guide cuts in two or more places on the same gene, does that count twice or more to satisfy the multiplicity?  
 **Answer**: In track _A_, the same guide does not double+ count toward the multiplicity. This is because each guide is assigned a **species** that it covers, rather than the genes it covers. For example, if you configure ALLEGRO with track _A_ multiplicity 10 to target each species 10 times, and it happens that a single guide exists that targets species A 10 times, you still need nine more guides for this species. In track _E_, a guide can double+ count for different genes, but not for the same gene.
 
 **Question**: If the same guide cuts in two different genes in the same species, does that count as a cut in each gene for _E1_?  
 **Answer**: The Track _E_ infographic has scissors with the same color for different genes. In track _E_, a guide can double-count for different genes, but not for the same gene. This is because each guide is assigned a **gene** that it covers, regardless of the number of times it cuts in that gene. For example, if a guide cuts gene A twice and gene B twice, and ALLEGRO is configured to use _E2_, this guide fulfills one cut in gene A and one cut in gene B. We still need at least one more guide for one cut in gene A and one cut in gene B. In short: Each guide may contribute to only one cut in a gene regardless of the number of times it actually shows up in that gene.
 
-# Coda 2: Beta and ILP Relaxation
+# Coda 2: Beta and ILP relaxation
 Here we assume `enable_solver_diagnostics` is enabled. There is a gap (integrality gap) between the smallest Beta that can solve the LP and the smallest Beta that can solve the ILP. Since LP and ILP are two different problems that assign different values to the variables, floats and integers vs. integers only, respectively, the smallest auto-found Beta for the LP may not be the smallest Beta for the ILP. Thus, ALLEGRO may have to go through 2 rounds of diagnostics to find the smallest Beta. Once to find the LP Beta, another time for the ILP. For example, the LP solver may find that the smallest Beta for a specific problem is 2000. However, in the ILP stage, we need to find the smallest Beta again because the ILP solver may not be able to solve the problem with 2000 guides.
 
 Finding the smallest Beta in the ILP has a challenge. The ILP may NEVER finish. Therefore, it requires a set time limit, as defined in the config. If a given Beta is too small, two things may happen:
@@ -20,7 +20,7 @@ Finding the smallest Beta in the ILP has a challenge. The ILP may NEVER finish. 
 
 ALLEGRO behaves this way: If the ILP solver results in an unsolved state given a certain time limit, restart the search using 1.5x the time limit, and increase the given Beta by a small factor (0.01 incremented by 0.01 after each failed try). This guarantees that the solver will finish at some point. It can take a long time, but it will finish, granted the starting time isn't too short. Internally, we start diagnosing with a 2 minute limit if the given time in the config is shorter than that.
 
-# Coda 3: ALLEGRO, Bowtie, and Re-Indexing Fasta Files
+# Coda 3: ALLEGRO, Bowtie, and re-Indexing FASTA files
 When `output_offtargets` is enabled, ALLEGRO calls on Bowtie to create indices for the background fasta file(s). Additionally, ALLEGRO records the last modified time of the background fasta files. The records of this time can be found under `data/cache/bowtie/index/{species_name}_genes_idx_last_modified_date.txt`. ALLEGRO calls on Bowtie to use the cached indices as long as the original fasta file has not been altered. If you edit an input fasta file (for example for testing purposes, or moving files around), ALLEGRO deletes the old index files (*.ebwt) and calls on Bowtie to regenerate them during the next run. The purpose of this behavior is to skip recreating indices on every run. However you would probably want these indices regenerated if your files changed.
 
 For example, at one point, I moved a number of input files around from folder to folder. When I restarted ALLEGRO, this is the terminal output I had when off-target assessment was turned on:
@@ -29,10 +29,10 @@ For example, at one point, I moved a number of input files around from folder to
 
 Don't panic! These are not errors. Although it does spam your terminal...
 
-# Coda 4: Your Experiment Name May Be Altered
+# Coda 4: Your experiment name may be altered
 ALLEGRO automatically sanitizes your `experiment_name` if it contains disallowed characters (e.g., /, \0, *, ?, ", <, >, |), begins with a single period, is only a single or two periods, and replaces whitespaces with underlines. If a directory for an experiment already exists and you begin another experiment with the same name, ALLEGERO appends an underline and the next available number to your experiment name. We never delete or overwrite your input or output folders.
 
-# Coda 5: Experiment with Mismatches Looks Incorrect
+# Coda 5: Experiment with mismatches looks incorrect
 When you enable preclustering (`preclustering: True`) so that guides with mismatches (controlled by `mismatches_allowed_after_seed_region: 1`, up to 3) toward the 5' distal to the PAM (controlled by `seed_region_is_n_upstream_of_pam: 12`) are clustered together, you will get an output that looks plain wrong at first. Here's an example:
 
 Let's conduct an experiment with the provided species orthologs provided here [compressed_ortho_from_gff.zip](https://github.com/ucrbioinfo/allegro/blob/master/data/input/cds/compressed_ortho_from_gff.zip) (unzip them and leave them there)
@@ -86,7 +86,7 @@ ot['target_species'].value_counts()
 You will observe that the species with the fewest hits has at least 6 targets, and the number of species matches the number of species that you input. This behavior is caused by allowing mismatches and causing off-targets to occur in your targets. This behavior is intended.
 
 
-# Coda 6: My Favorite Guide is Missing When Using the uCRISPR Scorer
+# Coda 6: My favorite guide is missing when using the uCRISPR scorer
 The uCRISPR scorer requires input strings of length 30. If your guide target of interest has fewer than 4 bases on the 5' side of the protospacer, or fewer than 3 bases after the PAM on the 3' side, it will be excluded. For example, the following guide will be picked up by ALLEGRO for uCRISPR scoring: AGCCGATGACCAGGTGAAGATTCGAGGTTT in which the 4 bases context, guide 20-mer, the PAM, and 3 bases context are as follows:
 ```
       AGCC      - GATGACCAGGTGAAGATTCG - AGG -       TTT
@@ -94,7 +94,7 @@ The uCRISPR scorer requires input strings of length 30. If your guide target of 
 ```
 If your guide of interest is missing the 4 or the 3 bases context, it will be excluded when configured with uCRISPR scorer. See here [for reference](https://bitbucket.org/valenlab/chopchop/src/a5638846852368ceb524241261fcfcf774942edf/uCRISPR/example/OntargetSite.dat#lines-1) where the PAM is AGG.
 
-# Coda 7: Can I use ALLEGRO Just as a uCRISPR Scorer?
+# Coda 7: Can I use ALLEGRO just as a uCRISPR scorer?
 You can use ALLEGRO as a uCRISPR wrapper to just score your 30-mer (4 base context + guide + PAM + 3 base context) guides. Do the following:
 
 1. Create a new .txt file under data/input (I am calling mine `8_guides.fna` -- the extension does not matter)
@@ -152,7 +152,7 @@ TTTAGATACTGGAGAAACCCTGG, 8_guides, kp_CAN1       , N/A           , +     ,      
 
 ```
 
-# Coda 7: The Redundancy Threshold Name Discrepancy
+# Coda 7: The redundancy threshold name discrepancy
 In the [ALLEGRO publication](https://academic.oup.com/nar/article/53/15/gkaf783/8237889), we mention a _redundancy threshold r_. This is the the same parameter as the `mp_threshold` in `config.yaml`. Initially, this parameter was called _mp threshold_, referring to the musical concept _Monophony_: "The simplest of musical textures, consisting of a melody, typically sung by a single singer or played by a single instrument player without accompanying harmony or chords." This parameter makes it so that when multiple guides have exactly the same targets, only one is kept, and others are discarded. We thought this term would confuse our readers, and gave it a more grounded name: _r_ for _redundancy_.
 
 # Coda 8: Can I have exactly _multiplicity_ cuts per gene?
