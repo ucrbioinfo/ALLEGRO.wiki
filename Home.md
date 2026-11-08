@@ -1,6 +1,6 @@
 # Prelude
 
-ALLEGRO was developed to work with Python 3.10.0+ and the following Linux distros: ALT Linux 10+, RHEL 9+, Debian 11+, Fedora 34+, Mageia 8+, Photon OS 3.0 with updates, and Ubuntu 21.04+ –– It has only been tested on Ubuntu 22.04.5 LTS with Python 3.10 up to Python 3.14.3
+ALLEGRO was developed to work with Python 3.10.0+ and the following Linux distros: ALT Linux 10+, RHEL 9+, Debian 11+, Fedora 34+, Mageia 8+, Photon OS 3.0 with updates, and Ubuntu 21.04+ – It has only been tested on Ubuntu 22.04.5 LTS with Python 3.10 up to Python 3.14.3
 
 ALLEGRO is available on [PyPI](https://pypi.org/project/allegro-bio/) – You may wish to create a virtual environment
 ```
