@@ -8,7 +8,7 @@ conda create -n allegro python pip
 conda activate allegro
 ```
 
-Install ALLEGRO with 
+Install ALLEGRO with the following, note that this may take a few minutes (to compile the dependencies for your machine)
 ```
 pip install --no-user allegro-bio
 ```
